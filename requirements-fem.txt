@@ -1,0 +1,5 @@
+ngsolve==6.2.2608
+numpy
+scipy
+matplotlib
+shapely
