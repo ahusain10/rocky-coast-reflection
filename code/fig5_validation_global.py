@@ -67,7 +67,7 @@ def main():
     for s, (a, Rr, Rs) in C.items():
         ax[0].plot(a, Rr, "-", color=SITE_COL[s], lw=1.3, label=SITE_LAB[s])
         ax[0].plot(a, Rs, "--", color=SITE_COL[s], lw=0.8)
-    ax[0].text(0.36, 0.42, "dashed: straight coast", fontsize=5.5, color=INK2)
+    ax[0].text(0.33, 0.42, "dashed = straight coast", fontsize=5.5, color=INK2)
     ax[0].set_xlabel("rock admittance α")
     ax[0].set_ylabel("energy reflected")
     ax[0].set_xlim(0.15, 0.5)
@@ -88,10 +88,10 @@ def main():
     ax[1].set_xlim(1, 7.4)
     for reg, G in regions.items():
         ax[1].hist(np.clip(G, 1, 5.99), bins=bins, histtype="step", lw=1.4, color=REG_COL.get(reg, INK2), density=True,
-                   label=f"{reg} ({len(G)}; {np.median(G):.1f})")
+                   label=f"{reg}, n = {len(G)}, median {np.median(G):.1f}")
     ax[1].set_xlabel("coastline length / chord (800 m stretches)")
     ax[1].set_ylabel("density")
-    ax[1].legend(fontsize=5.5, loc="upper right", title="stretches; median", title_fontsize=5.5)
+    ax[1].legend(fontsize=5.5, loc="upper right")
     ax[1].grid(color=GRID, lw=0.5)
     ax[1].set_title("b   Coastline length ratio")
     g = glob_["global"]

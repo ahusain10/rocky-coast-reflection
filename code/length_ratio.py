@@ -25,17 +25,17 @@ NO_RAW = os.path.join(HERE, "..", "data", "raw", "norway")
 CHORD = 800.0
 NO_WCS = "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833"
 NORWAY = [  # name, lat, lon (window centre), setting
-    ("lindesnes", 57.983, 7.048, "Precambrian gneiss; southernmost cape"),
-    ("eigeroy", 58.432, 5.872, "anorthosite; exposed outer coast"),
-    ("sotra", 60.150, 5.000, "gneiss; outer coast west of Bergen"),
-    ("stad", 62.195, 5.120, "gneiss; exposed peninsula"),
-    ("hustadvika", 62.960, 7.000, "gneiss; skerry coast"),
-    ("aa_lofoten", 67.879, 12.979, "granite; Lofoten, southern tip of Moskenesoya"),
-    ("andoya", 69.290, 16.030, "gneiss; outer coast"),
-    ("nordkapp", 71.171, 25.784, "metasediments; North Cape cliffs"),
-    ("vardo", 70.371, 31.106, "metasediments; Barents Sea coast"),
-    ("tjome", 59.065, 10.420, "granite; Verdens Ende, Skagerrak"),
-    ("karmoy", 59.300, 5.190, "phyllite/gneiss; outer coast"),
+    ("lindesnes", 57.983, 7.048, "Precambrian gneiss, southernmost cape"),
+    ("eigeroy", 58.432, 5.872, "anorthosite, exposed outer coast"),
+    ("sotra", 60.150, 5.000, "gneiss, outer coast west of Bergen"),
+    ("stad", 62.195, 5.120, "gneiss, exposed peninsula"),
+    ("hustadvika", 62.960, 7.000, "gneiss, skerry coast"),
+    ("aa_lofoten", 67.879, 12.979, "granite, southern tip of Moskenesoya"),
+    ("andoya", 69.290, 16.030, "gneiss, outer coast"),
+    ("nordkapp", 71.171, 25.784, "metasediments, North Cape cliffs"),
+    ("vardo", 70.371, 31.106, "metasediments, Barents Sea coast"),
+    ("tjome", 59.065, 10.420, "granite, Verdens Ende on the Skagerrak"),
+    ("karmoy", 59.300, 5.190, "phyllite/gneiss, outer coast"),
 ]
 
 

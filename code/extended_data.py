@@ -48,12 +48,12 @@ def table1():
     meta = json.load(open(os.path.join(RES, "real_solver", "pieces", "pieces.json")))
     dep = json.load(open(os.path.join(RES, "real_solver", "depth", "depth.json")))
     out = [r"\begin{table}[p]", r"\centering\scriptsize", r"\setlength{\tabcolsep}{3pt}",
-           r"\caption*{\textbf{Extended Data Table 1 $|$ The 20 rocky coasts.} Location (mean of the stretches' chord midpoints); "
-           r"rock; NOAA NDBC wave buoy, and median peak period $T_p$ and significant wave height $H_s$ there (2015--2019); number of "
-           r"$\sim$800\,m stretches; mean length-to-chord ratio at a 0.5\,m ruler; high-water dimension over 4--32\,m; "
-           r"median offshore depth $h_0$; absorption gain over a straight coast of the same rock and seabed "
-           r"($\pm45^\circ$ spread) for $\alpha = 0.05$ and $0.2$; reflected energy for $\alpha = 0.2$, straight coast "
-           r"$\rightarrow$ real coastline.}",
+           r"\caption*{\textbf{Extended Data Table 1 $|$ The 20 rocky coasts.} The columns give the location (mean of the "
+           r"stretches' chord midpoints), the rock, the NOAA NDBC wave buoy with the median peak period $T_p$ and significant "
+           r"wave height $H_s$ there (2015--2019), the number $N$ of $\sim$800\,m stretches, the mean length-to-chord ratio "
+           r"$\ell/c$ at a 0.5\,m ruler, the high-water dimension $D$ over 4--32\,m, the median offshore depth $h_0$, the "
+           r"absorption gain over a straight coast of the same rock and seabed ($\pm45^\circ$ spread) for $\alpha = 0.05$ "
+           r"and $0.2$, and the reflected energy for $\alpha = 0.2$ (straight coast $\rightarrow$ real coastline).}",
            r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{llp{4.0cm}lrrrrrrrrl}", r"\hline",
            r"Site & Lat, Lon & Rock & Buoy & $T_p$ (s) & $H_s$ (m) & $N$ & $\ell/c$ & $D$ & $h_0$ (m) & gain$_{0.05}$ & gain$_{0.2}$ & $R^2_{0.2}$ \\",
            r"\hline"]
@@ -142,12 +142,15 @@ def ed_fig1():
         ax[k].grid(color=GRID, lw=0.5)
     ax[0].set_ylabel("absorbed fraction")
     ax[0].legend(fontsize=5.5, loc="center right", bbox_to_anchor=(1.0, 0.3))
-    ax[1].text(0.03, 0.68, "lines: exact (a) or 1-D ODE (b)\ndots: hp-FEM", transform=ax[1].transAxes, fontsize=5.5, color=INK2, va="top")
+    ax[1].text(0.03, 0.68, "lines = exact (a) or 1-D ODE (b)\ndots = hp-FEM", transform=ax[1].transAxes, fontsize=5.5, color=INK2, va="top")
     # c: energy balance over the production runs
+    # production runs only: solve_<site>.csv (8,932 runs); variants, the alpha = 0.3 runs and the
+    # ruler checks carry a suffix and are left out
+    names = {s["name"] for s in SITES}
     bal = []
     for f in glob.glob(os.path.join(RD, "solve_*.csv")):
         b = os.path.basename(f)[6:-4]
-        if any(b.endswith("_" + t) for t in ("hmin1", "hmin3", "sig5", "sig20", "gap2", "p5")):
+        if b not in names:
             continue
         bal += [abs(float(r["A_cell"]) - float(r["A_flux"])) for r in rows(f)]
     bal = np.array(bal)
@@ -160,7 +163,7 @@ def ed_fig1():
     base, p5 = {}, {}
     for f in glob.glob(os.path.join(RD, "solve_*.csv")):
         b = os.path.basename(f)[6:-4]
-        tgt = p5 if b.endswith("_p5") else (None if any(b.endswith("_" + t) for t in ("hmin1", "hmin3", "sig5", "sig20", "gap2")) else base)
+        tgt = p5 if b[:-3] in names and b.endswith("_p5") else (base if b in names else None)
         if tgt is None:
             continue
         for r in rows(f):
@@ -210,7 +213,8 @@ def table3():
     out = [r"\begin{table}[p]", r"\centering\small",
            r"\caption*{\textbf{Extended Data Table 3 $|$ Length-to-chord ratio of rocky coastlines.} Ratio of the "
            r"high-water line's length (simplified at 0.5\,m) to the chord, for every valid $\sim$800\,m stretch. "
-           r"Norway: Kartverket 1\,m lidar terrain model, contour 0.5\,m above the flattened sea; window centres given.}",
+           r"For Norway, the data are the Kartverket 1\,m lidar terrain model, with the contour 0.5\,m above the flattened "
+           r"sea, and the locations are window centres.}",
            r"\begin{tabular}{llp{5.2cm}rrr}", r"\hline", r"Coast & Lat, Lon & Setting & $N$ & median & IQR \\", r"\hline"]
     for reg in ("California", "Maine"):
         G = np.array([float(r["G"]) for r in us if r["region"] == reg])
@@ -239,7 +243,7 @@ def table4():
            r"\caption*{\textbf{Extended Data Table 4 $|$ Field validation.} Rock admittance $\alpha$ calibrated at Hopkins "
            r"Marine Station to the measured $R^2 = 0.08$ (range for $0.10$--$0.06$), and the reflected energy fraction "
            r"predicted with that $\alpha$ at the ROXSI arrays, for the real coastline and for a straight coast of the same "
-           r"rock. Measured at the arrays: $3$--$6\%$. Hopkins faces into Monterey Bay, so its climate weighting "
+           r"rock. The reflection measured at the arrays is $3$--$6\%$. Hopkins faces into Monterey Bay, so its climate weighting "
            r"falls back to normal incidence.}",
            r"\begin{tabular}{lcccccc}", r"\hline",
            r"Directions & $\alpha$ (range) & \multicolumn{2}{c}{China Rock} & \multicolumn{2}{c}{Asilomar} \\",

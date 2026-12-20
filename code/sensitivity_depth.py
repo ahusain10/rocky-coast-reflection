@@ -20,7 +20,8 @@ def load(tag):
         base = os.path.basename(f)[len("solve_"):-len(".csv")]
         if tag and not base.endswith("_" + tag):
             continue
-        if not tag and any(base.endswith("_" + t) for t, _ in TAGS):
+        # the baseline is solve_<site>.csv: skip the variants, the alpha = 0.3 runs and the ruler checks
+        if not tag and any(base.endswith("_" + t) for t in [t for t, _ in TAGS] + ["a03", "tol025", "tol100", "tol200"]):
             continue
         for r in csv.DictReader(open(f)):
             R[(r["site"], int(r["piece"]), r["geom"], float(r["theta"]), float(r["alpha"]))] = r
