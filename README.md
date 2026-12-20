@@ -60,6 +60,7 @@ All commands are run from `code/`. Steps 1–3 can be skipped, because their out
    - The sensitivity runs use `run_depth_all.py` with `--tag=hmin1 --hmin=1 --pieces=0 --geoms=MHW,STR_MHW --theta=0,30`, and likewise `hmin3`, `sig5`, `sig20`, `gap2` and `p5`.
    - The calibrated rock uses `run_depth_all.py --tag=a03 --alphas=0.3 --geoms=MHW,STR_MHW`.
    - `solve_validation.py` calibrates at Hopkins Marine Station and predicts the ROXSI sites.
+   - The shoreline-resolution check re-cuts the stretches with `make_pieces.py --tol=0.25 --out=pieces_tol025` (likewise 1 and 2 m), solves them with `run_depth_all.py --tag=tol025 --piecesdir=pieces_tol025 --pieces=0 --geoms=MHW,STR_MHW --theta=0,30 --alphas=0.05,0.2,0.3,0.5`, and compares with `resolution_check.py`.
    - `solve_real.py` is the earlier constant-depth (Helmholtz) solver, kept for the comparison in the paper.
 5. **Analysis and figures.**
    - `analyze_depth.py` and `sensitivity_depth.py` produce the main results.

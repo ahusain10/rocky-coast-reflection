@@ -358,6 +358,9 @@ def load_site(site):
 def main():
     global PHASE_CONJ
     opt = {a.split("=")[0][2:]: a.split("=")[1] for a in sys.argv[1:] if a.startswith("--") and "=" in a}
+    if "piecesdir" in opt:  # alternative stretch set (e.g. a different simplification ruler)
+        global PIECES
+        PIECES = os.path.join(HERE, "..", "results", "real_solver", opt["piecesdir"])
     if "--verify" in sys.argv:
         verify()
         return

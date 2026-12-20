@@ -136,6 +136,13 @@ def site_pieces(s, datums):
 
 
 def main():
+    # optional: --tol=<m> (simplification ruler) and --out=<folder under results/real_solver> for resolution tests
+    global TOL, OUT
+    for a in sys.argv[1:]:
+        if a.startswith("--tol="):
+            TOL = float(a.split("=")[1])
+        if a.startswith("--out="):
+            OUT = os.path.join(HERE, "..", "results", "real_solver", a.split("=")[1])
     wave = {r["site"]: float(r["wavelength_10m"]) for r in csv.DictReader(open(os.path.join(HERE, "..", "results", "wave_climate.csv")))}
     datums = json.load(open(os.path.join(HERE, "..", "results", "tide_datums.json")))
     os.makedirs(OUT, exist_ok=True)
@@ -151,8 +158,9 @@ def main():
                 q = simplify(p, TOL)
                 pts, P, e = pad(q, L, lam)
                 arrays[f"p{k}_{tag}"] = pts
+                # G_arc: length of the simplified line (the solver's geometry) / chord; G_raw: the raw contour
                 info.append(dict(piece=k, level=tag, chord=L, period=P, pad=e, n_vertices=len(q),
-                                 arc_len=float(cumlen(p)[-1]), G_arc=float(cumlen(p)[-1] / L)))
+                                 arc_len=float(cumlen(q)[-1]), G_arc=float(cumlen(q)[-1] / L), G_raw=float(cumlen(p)[-1] / L)))
             # smoothed baseline of the MHW piece (features below ~SMOOTH m removed)
             p, L = to_frame(c0[i:j + 1])
             qs = simplify(p, SMOOTH)

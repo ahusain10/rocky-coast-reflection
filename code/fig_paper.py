@@ -166,7 +166,7 @@ def fig4(rows, pieces):
         yv = np.array([p["A_net_spread"] / p["A_str_spread"] for p in pr])
         ax[0].plot(x, yv, "o", ms=3.5, color=ALPHA_COL[al], mec="white", mew=0.5, label=f"hp-FEM, α = {al:g}")
         law = 4 * al * G / (1 + al * G) ** 2 / (4 * al / (1 + al) ** 2)
-        ax[0].plot(G, law, "--", color=ALPHA_COL[al], lw=1, label=f"Eq. 1 with G = arc/chord, α = {al:g}")
+        ax[0].plot(G, law, "--", color=ALPHA_COL[al], lw=1, label=f"equation (1), G = length/chord, α = {al:g}")
     ax[0].axhline(1, color=INK2, lw=0.6)
     ax[0].set_xlabel("coastline length / chord of the piece (at 0.5 m)")
     ax[0].set_ylabel("absorption gain (±45° spread)")
