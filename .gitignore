@@ -3,3 +3,5 @@ __pycache__/
 data/raw/
 *.log
 .venv/
+manuscript_revised/
+manuscript/*.tex

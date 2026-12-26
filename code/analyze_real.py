@@ -23,7 +23,7 @@ ORDER = ["trinidad", "mendocino", "point_arena", "salt_point", "bodega_head", "p
 def main():
     rows = []
     for f in glob.glob(os.path.join(RS, "solve_*.csv")):
-        if "_test" in f or "_p5" in f:
+        if "_test" in os.path.basename(f) or "_p5" in os.path.basename(f):
             continue
         rows += list(csv.DictReader(open(f)))
     for r in rows:

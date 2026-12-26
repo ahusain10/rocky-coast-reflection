@@ -220,7 +220,7 @@ def constant_depth():
     res = {}
     per = {}
     for f in glob.glob(os.path.join(RS, "solve_*.csv")):
-        if "_test" in f or "_p5" in f:
+        if "_test" in os.path.basename(f) or "_p5" in os.path.basename(f):
             continue
         for r in csv.DictReader(open(f)):
             if r["level"] != "MHW":
