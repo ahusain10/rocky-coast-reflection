@@ -288,7 +288,7 @@ def fig4():
     a.set_xlabel("boundary admittance α"); a.set_ylabel("reflected fraction"); a.set_xlim(0.15, 0.5); a.set_ylim(0, 0.6)
     a.grid(color=GRID, lw=0.5); a.legend(fontsize=5.5, loc="upper right"); a.set_title("a   Calibration at Hopkins")
     # b: predictions at the two other sites
-    items = [("reported in the literature", None, INK, "s"), ("mapped, stretch estimate", "net_extra0", CAT[0], "o"), ("mapped, whole period", "cell_extra0", CAT[0], "D"), ("mapped, flux through the stretch", "direct_extra0", CAT[0], "s"),
+    items = [("measured by wave buoys", None, INK, "s"), ("mapped, stretch estimate", "net_extra0", CAT[0], "o"), ("mapped, whole period", "cell_extra0", CAT[0], "D"), ("mapped, flux through the stretch", "direct_extra0", CAT[0], "s"),
              ("straight, calibrated on its own", "straight_extra0", GREY, "o"), ("straight, same α as mapped", "same", GREY, "D")]
     y0 = {"asilomar": 7.2, "china_rock": 0.0}
     ticks, labs = [], []
@@ -297,7 +297,7 @@ def fig4():
         for j, (l, k, col, mk) in enumerate(items):
             y = y0[s] + (len(items) - 1 - j)
             if k is None:
-                b.plot([3, 6], [y, y], "-", color=col, lw=3.5, solid_capstyle="butt")
+                b.plot(dict(asilomar=[3, 5], china_rock=[3, 6])[s], [y, y], "-", color=col, lw=3.5, solid_capstyle="butt")   # Collins et al. 2024, Fig. 7a
             elif k == "same":
                 b.plot(100 * val[s]["R_straight"], y, mk, color=col, ms=4.5, mec="white", mew=0.5)
             else:

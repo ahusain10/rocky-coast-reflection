@@ -40,14 +40,21 @@ def body(t):
     return [r.strip() for r in b.split("\n") if r.strip() and r.strip() != r"\hline"]
 
 
+# detailed geological maps behind the rock names (the state maps are cited in the caption)
+MAP = dict(salt_point="Blake2002", bodega_head="Blake2002", sea_ranch="Blake2002", point_reyes="Clark1997", davenport="Brabb1997",
+           pigeon_point="Brabb1998", monterey_pg="Wagner2002", point_lobos="Wagner2002", palos_verdes="Saucedo2016", la_jolla="Kennedy2008")
+
+
 def table1():
     rows = body(old(1))[1:]
     assert len(rows) == 20
     tide = {s["name"]: s.get("tide", "--") for s in SITES}
+    rock = {s["name"]: s["rock"] for s in SITES}
     out = []
     for s, r in zip(ORDER, rows):
         c = [x.strip() for x in r.rstrip("\\ ").split("&")]
         assert len(c) == 13, r
+        c[2] = r"\raggedright " + rock[s] + (r"\cite{" + MAP[s] + "}" if s in MAP else "")
         c.insert(4, tide[s])
         out.append(" & ".join(c) + r" \\")
     write(1, r"""\begin{table}[p]
@@ -58,10 +65,12 @@ station, median peak period $T_p$ and significant wave height $H_s$ at the buoy,
 shoreline length to chord, effective dimension $D$ of the high-water shoreline over 4 to 32\,m, mean offshore depth $h_0$ of the
 stretches, gain in absorption over the straight reference ($\pm45^\circ$ spread) for $\alpha = 0.05$ and $0.2$, and reflected
 fraction for $\alpha = 0.2$ (straight $\rightarrow$ mapped, $\pm45^\circ$ spread). The two sites without a tide station use a fixed
-mean high water level (Methods).}
+mean high water level (Methods). Rocks follow the geological maps of California\cite{Jennings2010} and Maine\cite{Osberg1985} and, where a
+reference is given in the table, a more detailed map. Where terrace or dune deposits cover the shore, we name the nearest mapped bedrock.}
 \label{tab:sites}
+\renewcommand{\baselinestretch}{1.1}\selectfont
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llp{4.0cm}llrrrrrrrrl}
+\begin{tabular}{llp{5.4cm}llrrrrrrrrl}
 \hline
 Site & Lat, Lon & Rock & Buoy & Tide & $T_p$ (s) & $H_s$ (m) & $N$ & $G$ & $D$ & $h_0$ (m) & gain$_{0.05}$ & gain$_{0.2}$ & reflection$_{0.2}$ \\
 \hline
@@ -130,7 +139,7 @@ def table3():
     add("Straight, calibrated on its own", "straight_extra0")
     v = val["spread"]
     rows.append(f"Straight, admittance of the mapped shore & {v['alpha']:.2f} & {100 * v['asilomar']['R_straight']:.1f} & {100 * v['china_rock']['R_straight']:.1f}" + r" \\")
-    rows.append(r"\hline" + "\n" + r"Reported\cite{Marques2025,AcevedoRamirez2026}, from ref.~\citenum{Collins2024} & -- & \multicolumn{2}{c}{3 to 6, both sites together} \\")
+    rows.append(r"\hline" + "\n" + r"Measured by wave buoys in 10 to 40\,m of water\cite{Collins2024} & -- & 3 to 5 & 3 to 6 \\" + "\n" + r"Measured by the buoy closest to the shore\cite{Collins2024} & -- & 3 & 3 \\")
     write(3, r"""\begin{table}[p]
 \centering\small
 \caption{\textbf{Field comparison on the Monterey Peninsula.} Boundary admittance $\alpha$ calibrated to a reflected fraction of $0.08$

@@ -264,6 +264,13 @@ def main():
                        alpha_0p1_0p5=scenario(allr, 0.1, 0.5, 5000))
     if "cell_extra0" in S["field"]:
         S["global"]["cell_calibration"] = scenario(allr, *S["field"]["cell_extra0"]["range"], 5000)
+    # ------------------------------------------------ 9. empirical estimator of Collins et al. 2024, eq. (21), at our Monterey waves
+    wc = next(r for r in rd("wave_climate.csv") if r["site"] == "monterey_pg")
+    H, T0 = float(wc[next(k for k in wc if k.lower().startswith("hs") and "med" in k.lower())]), float(wc["Tp_median"])
+    L0 = 9.81 * T0 ** 2 / (2 * np.pi)
+    est = lambda beta, zeta: 0.002 * np.sqrt(beta) / (H / L0) / np.sqrt(zeta)
+    S["estimator"] = dict(H=H, T=T0, L0=L0, asilomar=[est(b, 2.52) for b in (0.09, 0.09, 0.10)], china_rock=[est(b, 2.52) for b in (0.09, 0.15, 0.18)])
+    print("estimator (slopes at low, middle, high tide)", S["estimator"])
     json.dump(S, open(os.path.join(RV, "summary.json"), "w"), indent=1)
     return S
 
