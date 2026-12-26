@@ -243,7 +243,7 @@ def table4():
            r"\caption*{\textbf{Extended Data Table 4 $|$ Field validation.} Rock admittance $\alpha$ calibrated at Hopkins "
            r"Marine Station to the measured $R^2 = 0.08$ (range for $0.10$--$0.06$), and the reflected energy fraction "
            r"predicted with that $\alpha$ at the ROXSI arrays, for the real coastline and for a straight coast of the same "
-           r"rock. The reflection measured at the arrays is $3$--$6\%$. Hopkins faces into Monterey Bay, so its climate weighting "
+           r"rock. The reflection reported for these sites is $3$--$6\%$. Hopkins faces into Monterey Bay, so its climate weighting "
            r"falls back to normal incidence.}",
            r"\begin{tabular}{lcccccc}", r"\hline",
            r"Directions & $\alpha$ (range) & \multicolumn{2}{c}{China Rock} & \multicolumn{2}{c}{Asilomar} \\",

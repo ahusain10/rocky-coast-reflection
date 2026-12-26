@@ -4,7 +4,7 @@ Sites (Monterey Peninsula, all on the monterey_pg topobathy window):
   hopkins     Hopkins Marine Station, R^2 ~ 0.08 (O'Brien 2019, NPS thesis)          -> calibration
   china_rock  ROXSI 2022 China Rock array origin (Marques et al. 2025, JPO)           -> validation
   asilomar    ROXSI 2022 Asilomar array origin (Marques et al. 2025, JPO)             -> validation
-  (ROXSI reflection 3-6%: Marques et al. 2025 citing Collins et al. 2024)
+  (ROXSI reflection 3-6%: Marques et al. 2025 and Acevedo-Ramirez et al. 2026, both citing Collins et al. 2024)
 For each: the MHW contour from coast_v2 is cut into an ~800 m-chord stretch centred on the site (ends
 settled as in make_pieces), simplified at 0.5 m, and the topobathy is sampled on a 2 m grid in the
 stretch's frame (as in make_depth). Output: ../results/real_solver/validation/{sites.npz, sites.json}

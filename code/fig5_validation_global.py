@@ -75,7 +75,7 @@ def main():
     ax[0].grid(color=GRID, lw=0.5)
     from matplotlib.patches import Patch
     h, l = ax[0].get_legend_handles_labels()
-    h.append(Patch(color="#f2d5c4", alpha=0.5)); l.append("measured at the ROXSI arrays")
+    h.append(Patch(color="#f2d5c4", alpha=0.5)); l.append("reported for the ROXSI sites")
     ax[0].legend(h, l, fontsize=5.5, loc="upper right")
     ax[0].set_title("a   Field validation")
     regions = {}
